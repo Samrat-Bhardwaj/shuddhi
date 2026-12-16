@@ -27,8 +27,8 @@ public class MainActivity extends Activity {
 
     private static final int REQ_PERM = 1, REQ_TRASH = 2;
 
-    private LinearLayout grid, orderRow, trashCard;
-    private TextView status, trashTitle, trashSize;
+    private LinearLayout grid, orderRow, trashCard, binRow;
+    private TextView status, trashTitle, trashSize, binInfo;
     private ProgressBar progress;
     private View permBtn;
     private boolean askedOnce;
@@ -114,9 +114,26 @@ public class MainActivity extends Activity {
         grid.setOrientation(LinearLayout.VERTICAL);
         root.addView(grid, lp(-1, -2, dp(4)));
 
+        // Android's Trash: many phone gallery apps don't show it, so Shuddhi does
+        binRow = new LinearLayout(this);
+        binRow.setGravity(Gravity.CENTER_VERTICAL);
+        binRow.setPadding(dp(18), dp(16), dp(18), dp(16));
+        binRow.setBackground(rect(SURFACE, LINE, this, 18));
+        LinearLayout binText = new LinearLayout(this);
+        binText.setOrientation(LinearLayout.VERTICAL);
+        binText.addView(text(this, "Trash", 15, TEXT, MEDIUM));
+        binInfo = text(this, "", 12, MUTED, SANS);
+        binText.addView(binInfo, lp(-2, -2, dp(5)));
+        binRow.addView(binText, new LinearLayout.LayoutParams(0, -2, 1));
+        binRow.addView(text(this, "Restore · Empty  ›", 13, ACCENT, MEDIUM));
+        pressFeedback(binRow);
+        binRow.setOnClickListener(v -> startActivity(new Intent(this, TrashActivity.class)));
+        binRow.setVisibility(View.GONE);
+        root.addView(binRow, lp(-1, -2, dp(12)));
+
         TextView help = text(this, "Swipe left to mark for deletion, right to keep. Tap a photo to view it.\n"
-                + "Nothing is removed until you tap Move to Trash — items stay in the phone's Trash "
-                + "for about 30 days.", 12, MUTED, SANS);
+                + "Nothing is removed until you tap Move to Trash. Trashed items can be restored for "
+                + "30 days; empty the Trash to free the space straight away.", 12, MUTED, SANS);
         help.setLineSpacing(dp(3), 1f);
         root.addView(help, lp(-1, -2, dp(28)));
 
@@ -152,6 +169,7 @@ public class MainActivity extends Activity {
         lastSig = "";
         if (hasPermission()) {
             Repo.ensureStarted(this);
+            refreshBin();
         } else if (!askedOnce) {
             askedOnce = true;
             askPermission();
@@ -241,7 +259,7 @@ public class MainActivity extends Activity {
         setText(trashSize, Repo.fmtBytes(Repo.pendingBytes()));
         setText(trashTitle, n + (n == 1 ? " item marked" : " items marked") + " for deletion");
 
-        StringBuilder sig = new StringBuilder();
+        StringBuilder sig = new StringBuilder("s").append(Repo.scanning).append(Repo.items.size()).append(";");
         for (Map.Entry<String, long[]> e : stats.entrySet()) sig.append(e.getKey()).append(e.getValue()[0]).append(',');
         if (sig.toString().equals(lastSig) && grid.getChildCount() > 0) return;
         lastSig = sig.toString();
@@ -307,12 +325,24 @@ public class MainActivity extends Activity {
         return t;
     }
 
+    /** Counts the system Trash in the background and shows the Trash row if it has anything. */
+    private void refreshBin() {
+        new Thread(() -> {
+            long[] st = Repo.trashStats(this);
+            h.post(() -> {
+                if (st[0] == 0) { binRow.setVisibility(View.GONE); return; }
+                binInfo.setText(st[0] + (st[0] == 1 ? " item · " : " items · ") + Repo.fmtBytes(st[1]) + " still on the phone");
+                binRow.setVisibility(View.VISIBLE);
+            });
+        }).start();
+    }
+
     private void confirmTrash() {
         int n = Repo.pending.size();
         new AlertDialog.Builder(this)
                 .setTitle("Move " + n + (n == 1 ? " item" : " items") + " to Trash?")
-                .setMessage("Android will ask you to confirm once. You can restore items from the "
-                        + "phone's Trash for about 30 days.")
+                .setMessage("Android will ask you to confirm once. For 30 days you can restore "
+                        + "them, or empty the Trash to free the space now, from Shuddhi's Trash.")
                 .setPositiveButton("Continue", (d, w) -> Repo.requestTrash(this, REQ_TRASH))
                 .setNegativeButton("Cancel", null).show();
     }
@@ -323,6 +353,7 @@ public class MainActivity extends Activity {
             Repo.trashDone();
             lastSig = "";
             refresh();
+            refreshBin();
         }
     }
 }

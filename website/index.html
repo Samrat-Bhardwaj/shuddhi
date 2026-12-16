@@ -39,7 +39,7 @@
         <h1>A lighter gallery.<br><em>A clearer mind.</em></h1>
         <p class="lede">Thousands of photos you'll never look at again are filling up your phone. Swipe left to let them go, right to keep. Shuddhi sorts everything into People, Food, Nature and more, all on your phone.</p>
         <div class="cta">
-          <a class="btn" href="downloads/Shuddhi-1.0.0.apk" download>
+          <a class="btn" href="downloads/Shuddhi-1.0.1.apk" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
             Download for Android
           </a>
@@ -51,8 +51,8 @@
         <div class="meta"><span>Free</span><span>Open source</span><span>Android 11+</span><span>21 MB</span></div>
       </div>
       <div class="phones" aria-hidden="true">
-        <div class="phone back"><img src="assets/home.jpg" alt="" width="540" height="1170"></div>
-        <div class="phone front"><img src="assets/delete.jpg" alt="" width="540" height="1170"></div>
+        <div class="phone back"><img src="assets/keep.jpg" alt="" width="720" height="1560"></div>
+        <div class="phone front"><img src="assets/delete.jpg" alt="" width="720" height="1560"></div>
       </div>
     </div>
   </header>
@@ -85,7 +85,7 @@
         <div class="card reveal">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></div>
           <h3>Nothing is lost by accident</h3>
-          <p>Marked photos go to your phone's Trash only when you confirm, and you can restore them for about 30 days.</p>
+          <p>Photos go to the Trash only when you confirm. Restore any of them for 30 days, or empty the Trash to free the space straight away.</p>
         </div>
         <div class="card reveal">
           <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
@@ -108,26 +108,32 @@
     <div class="wrap">
       <div class="section-head reveal">
         <div class="eyebrow">How it works</div>
-        <h2>Three steps to a lighter phone.</h2>
+        <h2>Four steps to a lighter phone.</h2>
       </div>
       <div class="steps">
         <div class="step reveal">
-          <img src="assets/home.jpg" alt="Shuddhi home screen showing collections: Everything, People, Food, Nature, Animals" width="540" height="1170" loading="lazy">
+          <img src="assets/home.jpg" alt="Shuddhi home screen showing collections: Everything, People, Food, Nature, Animals" width="720" height="1560" loading="lazy">
           <div class="num">01</div>
           <h3>Pick a collection</h3>
           <p>Shuddhi sorts your gallery in the background. Start with Screenshots, WhatsApp, or simply everything.</p>
         </div>
         <div class="step reveal">
-          <img src="assets/delete.jpg" alt="A photo being swiped left with a red Delete label" width="540" height="1170" loading="lazy">
+          <img src="assets/delete.jpg" alt="A photo being swiped left with a red Delete label" width="720" height="1560" loading="lazy">
           <div class="num">02</div>
           <h3>Swipe</h3>
           <p>Left to let go, right to keep. Tap any photo to see it full size, or play a video before deciding.</p>
         </div>
         <div class="step reveal">
-          <img src="assets/ready.jpg" alt="Ready to free card showing space to be freed and a Move to Trash button" width="540" height="1170" loading="lazy">
+          <img src="assets/ready.jpg" alt="Ready to free card showing space to be freed and a Move to Trash button" width="720" height="1560" loading="lazy">
           <div class="num">03</div>
-          <h3>Free the space</h3>
+          <h3>Move to Trash</h3>
           <p>Review what you marked, then move it to Trash in one go. Android asks you to confirm.</p>
+        </div>
+        <div class="step reveal">
+          <img src="assets/trash.jpg" alt="Shuddhi's Trash screen with two items selected and Restore and Delete forever buttons" width="720" height="1560" loading="lazy">
+          <div class="num">04</div>
+          <h3>Restore or empty</h3>
+          <p>Changed your mind? Restore it from Shuddhi's Trash. Sure? Empty the Trash and the space is free right away.</p>
         </div>
       </div>
     </div>
@@ -141,7 +147,7 @@
         <p class="big-quote">Your photos never leave your phone. Not because we promise, but because the app <em>can't</em> send them.</p>
         <p class="muted">Most "AI" cleaners upload your pictures to a server to analyse them. Shuddhi's sorting model is about 3&nbsp;MB and lives inside the app, so all the analysis happens on your own phone.</p>
         <p class="muted">You can check this yourself. With Android's developer tools, list the app's permissions; there is no internet permission:</p>
-        <pre>$ aapt dump permissions Shuddhi-1.0.0.apk
+        <pre>$ aapt dump permissions Shuddhi-1.0.1.apk
 uses-permission: android.permission.READ_MEDIA_IMAGES
 uses-permission: android.permission.READ_MEDIA_VIDEO
 uses-permission: android.permission.READ_EXTERNAL_STORAGE (Android 11–12)</pre>
@@ -166,8 +172,8 @@ uses-permission: android.permission.READ_EXTERNAL_STORAGE (Android 11–12)</pre
       <div class="download-box">
         <div class="card platform reveal">
           <h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.87 3.23a11.4 11.4 0 0 0-9.82 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Android <span class="badge live">Available</span></h3>
-          <p class="muted" style="margin:0">Version 1.0.0 · Android 11 or newer · 21 MB</p>
-          <div><a class="btn" href="downloads/Shuddhi-1.0.0.apk" download>
+          <p class="muted" style="margin:0">Version 1.0.1 · Android 11 or newer · 21 MB</p>
+          <div><a class="btn" href="downloads/Shuddhi-1.0.1.apk" download>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
             Download APK</a></div>
           <ol class="install">
@@ -175,7 +181,7 @@ uses-permission: android.permission.READ_EXTERNAL_STORAGE (Android 11–12)</pre
             <li>If asked, allow your browser or file manager to <i>install unknown apps</i>.</li>
             <li>Open Shuddhi and choose <b>Allow all</b> for photos and videos.</li>
           </ol>
-          <p class="muted hash" style="margin:0">SHA-256: <code>a884208c7eaf9251b13ce3b4b4f2b05be07a7bc647c4bcbad703469ae926cdce</code></p>
+          <p class="muted hash" style="margin:0">SHA-256: <code>afbf2d792b1a67db9a5559eaf0455f1b334b433973baa5d0f7f0f96b72c829b9</code></p>
         </div>
         <div class="card platform reveal">
           <h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.68c-.02-2.33 1.9-3.45 1.99-3.5-1.08-1.58-2.77-1.8-3.37-1.82-1.43-.15-2.8.84-3.53.84-.73 0-1.85-.82-3.04-.8a4.5 4.5 0 0 0-3.8 2.31c-1.63 2.82-.42 7 1.17 9.29.78 1.12 1.7 2.38 2.91 2.33 1.17-.05 1.61-.75 3.02-.75 1.41 0 1.81.75 3.04.73 1.26-.02 2.05-1.14 2.82-2.27.89-1.3 1.25-2.56 1.27-2.62-.03-.01-2.44-.94-2.48-3.74zM14.06 5.84c.64-.78 1.08-1.86.96-2.94-.93.04-2.05.62-2.71 1.39-.6.69-1.12 1.79-.98 2.85 1.03.08 2.09-.53 2.73-1.3z"/></svg>iPhone <span class="badge">Coming soon</span></h3>
@@ -199,7 +205,11 @@ uses-permission: android.permission.READ_EXTERNAL_STORAGE (Android 11–12)</pre
       <div class="faq reveal">
         <details>
           <summary>Will Shuddhi delete anything without asking me?</summary>
-          <p>No. Swiping left only <i>marks</i> a photo. Nothing leaves your gallery until you tap "Move to Trash" and confirm in Android's own dialog. Even then, items stay in your phone's Trash for about 30 days, so you can restore them from your Gallery or Files app.</p>
+          <p>No. Swiping left only <i>marks</i> a photo. Nothing leaves your gallery until you tap "Move to Trash" and confirm in Android's own dialog. Even then, items wait in the Trash for 30 days, and you can restore any of them from Shuddhi's Trash screen.</p>
+        </details>
+        <details>
+          <summary>I deleted photos but my storage didn't go down. Why?</summary>
+          <p>Trashed items still take up space until Android erases them, 30 days later. To free the space now, open <b>Trash</b> on Shuddhi's home screen and tap <b>Empty Trash</b>. Many phone makers' Gallery apps keep their own separate bin, so Shuddhi's Trash screen is the place to look.</p>
         </details>
         <details>
           <summary>How does it know what's in my photos without the internet?</summary>

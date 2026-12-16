@@ -141,12 +141,12 @@ section { padding: 96px 0; }
 }
 
 /* how it works */
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-.step img { border-radius: 26px; border: 1px solid var(--line); margin-bottom: 22px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.step img { width: 100%; height: auto; border-radius: 22px; border: 1px solid var(--line); margin-bottom: 22px; box-shadow: 0 24px 48px rgba(0,0,0,.35); }
 .step .num { font-family: var(--serif); color: var(--gold); font-size: 15px; letter-spacing: .06em; }
 .step h3 { margin: 6px 0 8px; }
 .step p { margin: 0; color: var(--muted); font-size: 16px; }
-@media (max-width: 900px) { .steps { grid-template-columns: 1fr; max-width: 360px; margin: 0 auto; } }
+@media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, minmax(0, 260px)); justify-content: center; gap: 40px 32px; } }
 
 /* privacy */
 .privacy {
@@ -250,4 +250,22 @@ pre { max-width: 100%; }
   footer { padding: 40px 0 48px; }
   footer .wrap { flex-direction: column; align-items: flex-start; gap: 18px; }
   footer nav { flex-wrap: wrap; gap: 16px; }
+}
+
+/* Never let anything push the page wider than the screen (no sideways sliding). */
+html, body { overflow-x: hidden; }
+@supports (overflow: clip) { html, body { overflow-x: clip; } }
+img { max-width: 100%; height: auto; }
+
+@media (max-width: 600px) {
+  /* hero: one modest phone, not a full-screen picture */
+  .phone { width: min(220px, 60vw); padding: 8px; border-radius: 30px; }
+  .phone img { border-radius: 23px; }
+  /* how it works: small screenshot beside its text, like a list */
+  .steps { grid-template-columns: 1fr; gap: 28px; max-width: none; }
+  .step { display: grid; grid-template-columns: 112px 1fr; gap: 4px 18px; align-items: center; }
+  .step img { grid-row: 1 / span 3; margin: 0; border-radius: 14px; box-shadow: 0 12px 24px rgba(0,0,0,.35); }
+  .step .num { align-self: end; }
+  .step h3 { margin: 2px 0 4px; font-size: 20px; }
+  .step p { font-size: 15px; align-self: start; }
 }

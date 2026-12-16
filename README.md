@@ -12,7 +12,7 @@ Swipe left to let go, swipe right to keep: a private photo cleaner for Android t
 <p align="center">
   <img src="website/assets/home.jpg" width="230" alt="Home screen with collections">
   <img src="website/assets/delete.jpg" width="230" alt="Swiping a photo left to delete">
-  <img src="website/assets/ready.jpg" width="230" alt="Ready to free card">
+  <img src="website/assets/trash.jpg" width="230" alt="Trash screen with restore and delete forever">
 </p>
 
 ## Features
@@ -20,7 +20,8 @@ Swipe left to let go, swipe right to keep: a private photo cleaner for Android t
 - **Swipe to decide.** Left marks a photo for deletion, right keeps it. Undo is one tap.
 - **Smart collections.** People, Food, Nature, Animals, Screenshots, WhatsApp, Videos, sorted on-device.
 - **Biggest first.** Sort by size to free the most space fastest.
-- **Safe.** Nothing is deleted until you confirm. Items go to Android's Trash, where you can restore them for about 30 days.
+- **Safe.** Nothing is deleted until you confirm. Items go to Android's Trash for 30 days.
+- **Trash screen.** See everything in Android's Trash (which many phone makers' gallery apps hide), restore what you need, or empty it to free the space immediately.
 - **Private by design.** The app has **no internet permission**, so Android blocks it from sending anything anywhere.
 
 ## Privacy

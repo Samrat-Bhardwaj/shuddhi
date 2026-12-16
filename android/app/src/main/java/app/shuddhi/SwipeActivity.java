@@ -313,7 +313,7 @@ public class SwipeActivity extends Activity {
         new AlertDialog.Builder(this)
                 .setTitle("Move " + n + (n == 1 ? " item" : " items") + " to Trash?")
                 .setMessage("This includes items you marked in every group. Android will ask you to "
-                        + "confirm once; you can restore them from the phone's Trash for about 30 days.")
+                        + "confirm once. For 30 days you can restore them, or empty the Trash to free the space now, from Shuddhi's Trash.")
                 .setPositiveButton("Continue", (d, w) -> Repo.requestTrash(this, REQ_TRASH))
                 .setNegativeButton("Cancel", null).show();
     }

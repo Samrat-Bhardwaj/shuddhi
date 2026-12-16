@@ -38,6 +38,7 @@ public final class Repo {
         long size;
         long date;
         long duration;
+        long expires; // trashed items only: when Android erases it (ms)
         String folder = "";
         Uri uri;
         volatile String cat; // null = not sorted yet
@@ -135,6 +136,73 @@ public final class Repo {
             }
         } catch (Exception ignored) {
         }
+    }
+
+    // ---------- Android's Trash ----------
+
+    /** Everything in Android's system Trash (photos and videos), most recently trashed first. */
+    static List<Item> queryTrash(Context ctx) {
+        List<Item> out = new ArrayList<>();
+        ContentResolver cr = ctx.getContentResolver();
+        readTrash(cr, MediaStore.Images.Media.EXTERNAL_CONTENT_URI, false, out);
+        readTrash(cr, MediaStore.Video.Media.EXTERNAL_CONTENT_URI, true, out);
+        out.sort((a, b) -> Long.compare(b.expires, a.expires));
+        return out;
+    }
+
+    private static void readTrash(ContentResolver cr, Uri table, boolean video, List<Item> out) {
+        String[] proj = {MediaStore.MediaColumns._ID, MediaStore.MediaColumns.SIZE,
+                MediaStore.MediaColumns.DATE_TAKEN, MediaStore.MediaColumns.DATE_ADDED,
+                MediaStore.MediaColumns.RELATIVE_PATH, MediaStore.MediaColumns.DATE_EXPIRES,
+                video ? MediaStore.MediaColumns.DURATION : MediaStore.MediaColumns.SIZE};
+        android.os.Bundle q = new android.os.Bundle();
+        q.putInt(MediaStore.QUERY_ARG_MATCH_TRASHED, MediaStore.MATCH_ONLY);
+        try (Cursor c = cr.query(table, proj, q, null)) {
+            if (c == null) return;
+            while (c.moveToNext()) {
+                Item it = new Item();
+                it.id = c.getLong(0);
+                it.video = video;
+                it.size = c.getLong(1);
+                long taken = c.getLong(2);
+                it.date = taken > 0 ? taken : c.getLong(3) * 1000L;
+                String rp = c.getString(4);
+                it.folder = rp == null ? "" : rp;
+                it.expires = c.getLong(5) * 1000L;
+                if (video) it.duration = c.getLong(6);
+                it.uri = ContentUris.withAppendedId(table, it.id);
+                out.add(it);
+            }
+        } catch (Exception e) {
+            android.util.Log.w("Shuddhi", "trash query failed", e);
+        }
+    }
+
+    /** {count, bytes} of the system Trash. Call off the UI thread. */
+    static long[] trashStats(Context ctx) {
+        long n = 0, b = 0;
+        for (Item it : queryTrash(ctx)) { n++; b += it.size; }
+        return new long[]{n, b};
+    }
+
+    /** Items restored from the Trash come back to the gallery, marked as kept (you chose them). */
+    static void restored(Context ctx, List<Item> back) {
+        if (!loaded) return; // the next full read will pick them up
+        Map<String, String> cache = readCache(ctx);
+        List<Item> list = new ArrayList<>(items);
+        Set<String> have = new HashSet<>();
+        for (Item it : list) have.add(it.key());
+        for (Item it : back) {
+            if (!have.add(it.key())) continue;
+            it.expires = 0;
+            String c = pathCategory(it);
+            if (c == null) c = cache.get(it.key());
+            it.cat = c != null ? c : "Other";
+            list.add(it);
+            kept.add(it.key());
+        }
+        items = list;
+        save();
     }
 
     // ---------- image loading (with fallbacks) ----------

@@ -7,6 +7,8 @@
 <p align="center"><b>A lighter gallery. A clearer mind.</b><br>
 Swipe left to let go, swipe right to keep: a private photo cleaner for Android that works entirely on your phone.</p>
 
+<p align="center"><a href="https://samrat-bhardwaj.github.io/shuddhi/"><b>Website &amp; download →</b></a></p>
+
 <p align="center">
   <img src="website/assets/home.jpg" width="230" alt="Home screen with collections">
   <img src="website/assets/delete.jpg" width="230" alt="Swiping a photo left to delete">
@@ -29,7 +31,7 @@ Shuddhi collects no data. Photo sorting uses Google's [ML Kit image labeling](ht
 <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
 ```
 
-Check any APK yourself with `aapt dump permissions Shuddhi-x.y.z.apk`. See the full [privacy policy](website/privacy.html).
+Check any APK yourself with `aapt dump permissions Shuddhi-x.y.z.apk`. See the full [privacy policy](https://samrat-bhardwaj.github.io/shuddhi/privacy.html).
 
 ## Repository layout
 

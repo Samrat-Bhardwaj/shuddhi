@@ -1,0 +1,47 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'app.shuddhi'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'app.shuddhi'
+        minSdk 30
+        targetSdk 34
+        versionCode 2
+        versionName '1.0.0'
+        ndk { abiFilters 'arm64-v8a' }   // modern phones only -> smaller APK
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    // Release signing: point SHUDDHI_SIGNING at a keystore.properties file
+    // (storeFile, storePassword, keyAlias, keyPassword). Without it, the
+    // release build is signed with the local debug key so anyone can build.
+    def signingProps = System.getenv('SHUDDHI_SIGNING')
+    signingConfigs {
+        if (signingProps && file(signingProps).exists()) {
+            def p = new Properties()
+            file(signingProps).withInputStream { p.load(it) }
+            release {
+                storeFile file(p['storeFile'])
+                storePassword p['storePassword']
+                keyAlias p['keyAlias']
+                keyPassword p['keyPassword']
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.findByName('release') ?: signingConfigs.debug
+        }
+    }
+    lint { checkReleaseBuilds false; abortOnError false }
+}
+
+dependencies {
+    // Bundled on-device model: runs fully offline, no Google Play Services download needed.
+    implementation 'com.google.mlkit:image-labeling:17.0.9'
+}

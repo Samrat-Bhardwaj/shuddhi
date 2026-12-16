@@ -223,3 +223,31 @@ footer a:hover { color: var(--text); }
   .btn { transition: none; }
 }
 :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+/* ---------- small screens ---------- */
+/* Grid items default to min-width:auto, so a long <pre> line would widen its column
+   (and the whole page) instead of scrolling. Let every grid column shrink. */
+.hero-grid > *, .grid3 > *, .steps > *, .privacy-grid > *, .download-box > * { min-width: 0; }
+pre { max-width: 100%; }
+.hash code { overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 20px; }
+  section { padding: 64px 0; }
+  .hero { padding: 48px 0 24px; }
+  .hero h1 { font-size: 42px; margin: 16px 0 18px; }
+  .lede { font-size: 17px; }
+  .cta { flex-direction: column; align-items: stretch; margin: 28px 0 14px; }
+  .cta .btn { justify-content: center; }
+  .meta span + span::before { margin: 0 7px; }
+  .section-head { margin-bottom: 32px; }
+  .card { padding: 22px; }
+  .big-quote { font-size: 28px; }
+  pre { font-size: 12px; padding: 14px; }
+  details summary { font-size: 19px; }
+  .step img { border-radius: 20px; }
+  footer { padding: 40px 0 48px; }
+  footer .wrap { flex-direction: column; align-items: flex-start; gap: 18px; }
+  footer nav { flex-wrap: wrap; gap: 16px; }
+}

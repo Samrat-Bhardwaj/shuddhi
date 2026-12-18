@@ -269,3 +269,6 @@ img { max-width: 100%; height: auto; }
   .step h3 { margin: 2px 0 4px; font-size: 20px; }
   .step p { font-size: 15px; align-self: start; }
 }
+
+/* jumping to a section from the top bar: keep its heading clear of the sticky bar */
+section[id] { scroll-margin-top: 72px; }
